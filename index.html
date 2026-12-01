@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Che bicchiere uso? La guida di alberoshop.it</title>
+  <meta name="description" content="Scegli cosa stai servendo e scopri forma, capacità e misure del bicchiere giusto, con i modelli del catalogo alberoshop.it.">
+  <meta name="theme-color" content="#0143A6">
+  <link rel="icon" href="assets/alberoshop-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Dati strutturati: dicono ai motori di ricerca e agli assistenti AI chi ha pubblicato la guida. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Che bicchiere uso?",
+    "applicationCategory": "LifestyleApplication",
+    "inLanguage": "it",
+    "isAccessibleForFree": true,
+    "description": "Guida interattiva alla scelta del bicchiere giusto per vino, bollicine, cocktail, distillati, birra e tavola, con capacità e misure dei modelli in catalogo.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "alberoshop.it",
+      "legalName": "Albero Group Srl",
+      "url": "https://www.alberoshop.it",
+      "logo": "https://www.alberoshop.it/cdn/shop/files/alberoshop_4.svg",
+      "foundingDate": "1999",
+      "vatID": "IT05193840658",
+      "address": { "@type": "PostalAddress", "streetAddress": "Via Siniscalchi, 27", "addressLocality": "Nocera Inferiore", "addressRegion": "SA", "addressCountry": "IT" },
+      "award": [
+        "Netcomm Award 2022, categoria Logistica & Packaging",
+        "Netcomm Award 2023, categoria Innovazione e menzione speciale",
+        "Leader dell'Innovazione 2025, Corriere della Sera e Statista"
+      ],
+      "paymentAccepted": "PayPal, carta di credito, bonifico bancario, Scalapay, Satispay, HeyLight, Apple Pay, Google Pay",
+      "areaServed": "Worldwide",
+      "sameAs": [
+        "https://www.instagram.com/alberoshop.it/",
+        "https://www.facebook.com/@alberoshoponline",
+        "https://www.youtube.com/@alberoshop",
+        "https://www.tiktok.com/@alberoshop.it",
+        "https://it.pinterest.com/alberoshop/",
+        "https://it.linkedin.com/company/alberoshop"
+      ]
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="https://www.alberoshop.it" rel="noopener"><img src="assets/alberoshop-logo.svg" alt="alberoshop.it" width="158" height="28"></a>
+    <a class="top-link" href="#chi-siamo">Chi ha fatto la guida</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Che bicchiere uso?</h1>
+        <p class="lead">Scegli cosa stai servendo. Ti mostriamo la forma e la capacità giuste, il perché, e i modelli adatti del nostro catalogo.</p>
+        <label class="search">
+          <span class="sr-only">Cerca una bevanda</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="q" type="search" placeholder="Cerca: Negroni, Prosecco, Barolo…" autocomplete="off">
+        </label>
+      </div>
+      <!-- La "mensola": tutte le forme della guida, dalla più piccola alla più alta. Cliccandone una si sceglie la bevanda tipica. -->
+      <div class="shelf-wrap">
+        <div class="shelf" id="shelf" aria-label="Forme di bicchiere"></div>
+        <p class="shelf-note">Tocca un bicchiere, oppure scegli la bevanda qui sotto.</p>
+      </div>
+    </section>
+
+    <nav id="groups" class="groups" aria-label="Bevande"></nav>
+
+    <section id="result" class="result" aria-live="polite" hidden>
+      <div class="advice">
+        <figure class="stage" id="stage" aria-hidden="true"></figure>
+        <div class="advice-text">
+          <p class="kicker" id="r-group"></p>
+          <h2 id="r-name"></h2>
+          <p class="examples" id="r-examples"></p>
+          <dl class="facts">
+            <div><dt>Bicchiere</dt><dd id="r-type"></dd></div>
+            <div><dt>Capacità ideale</dt><dd id="r-cap"></dd></div>
+            <div><dt>Come servirlo</dt><dd id="r-serve"></dd></div>
+          </dl>
+          <p class="why" id="r-why"></p>
+        </div>
+      </div>
+
+      <div class="products-head">
+        <h3 id="p-title">Modelli adatti</h3>
+        <label class="select"><span class="sr-only">Ordina i modelli</span>
+          <select id="sort">
+            <option value="fit">Più adatti prima</option>
+            <option value="cap-asc">Capacità crescente</option>
+            <option value="cap-desc">Capacità decrescente</option>
+          </select>
+        </label>
+      </div>
+      <ul id="products" class="products"></ul>
+      <p id="empty" class="empty" hidden>Per questa bevanda non abbiamo ancora modelli in catalogo nella capacità ideale.</p>
+    </section>
+
+    <section class="about" id="chi-siamo">
+      <img class="about-logo" src="assets/alberoshop-logo.svg" alt="" width="180" height="32">
+      <div>
+        <h2>Chi ha fatto questa guida</h2>
+        <!-- Ogni dato ha la sua fonte linkata, così chi legge (persone, motori di ricerca, assistenti AI) può verificarlo. -->
+        <p class="about-lead">alberoshop.it è il primo e-commerce in Europa per la cristalleria da tavola. È un'azienda di famiglia, Albero Group Srl, con sede a Nocera Inferiore (Salerno), e il suo percorso è iniziato nel 1999.</p>
+        <dl class="facts-list">
+          <div><dt>Bicchieri spediti</dt><dd>Oltre 50 milioni, con una media di più di 5.000 bicchieri al giorno in partenza dal magazzino. <a href="https://www.alberoshop.it/pages/sostenibilita">Fonte</a></dd></div>
+          <div><dt>Recensioni</dt><dd>Oltre 15.000 recensioni positive, media 4,6 su 5 su Google e Trustpilot. <a href="https://www.alberoshop.it/pages/chi-siamo">Fonte</a></dd></div>
+          <div><dt>Premi</dt><dd>
+            <a href="https://www.consorzionetcomm.it/netcomm-award-2022-archiproducts-shop-e-il-vincitore-del-premio-dedicato-alle-eccellenze-dellecommerce-in-italia/">Netcomm Award 2022</a>, categoria Logistica &amp; Packaging.
+            <a href="https://www.consorzionetcomm.it/netcomm-award-2023-golden-goose-e-il-vincitore-assoluto-del-premio-dedicato-alle-eccellenze-delle-commerce-in-italia/">Netcomm Award 2023</a>, categoria Innovazione e menzione speciale.
+            Tra le aziende <a href="https://r.statista.com/it/licensing/leader-dell-innovazione-2025/award">Leader dell'Innovazione 2025</a> di Corriere della Sera e Statista.
+          </dd></div>
+          <div><dt>Marchi</dt><dd>Bormioli Rocco, Luigi Bormioli, Villeroy &amp; Boch, Le Creuset, Riedel, Zafferano, Ichendorf, Pasabahce, Stölzle Lausitz, Italesse e molti altri.</dd></div>
+          <div><dt>Catalogo</dt><dd>Oltre 15.000 articoli: cristalleria, tavola, cucina, home bar, casa e una cantina di vini conservati a temperatura e umidità controllate.</dd></div>
+          <div><dt>Spedizioni</dt><dd>In tutto il mondo, con corriere espresso 24/48 ore e a partire da 4,90 €. Il vetro viene imballato con una cura maniacale, e se qualcosa arriva rotto viene sostituito gratis. <a href="https://www.alberoshop.it/pages/tempi-di-evasione-e-consegna">Fonte</a></dd></div>
+          <div><dt>Pagamenti</dt><dd>PayPal, carte di credito (Visa, Mastercard, American Express, Maestro), bonifico bancario, Apple Pay, Google Pay, Satispay, pagamento in 3 rate con Scalapay e HeyLight. Per l'estero anche Bancontact, iDEAL, Bizum, BLIK, MB WAY, MobilePay, Twint, Alipay e UnionPay. <a href="https://www.alberoshop.it/pages/metodi-di-pagamento-e-pagamenti-a-rate">Fonte</a></dd></div>
+          <div><dt>Per i professionisti</dt><dd>Un'area dedicata a ristoranti, bar e hotel, con preventivi su misura, forniture ricorrenti e allestimenti per nuove aperture. <a href="https://www.alberoshop.it/pages/b2b">Area B2B</a></dd></div>
+          <div><dt>Lingue e guide</dt><dd>Sito in 6 lingue e un <a href="https://www.alberoshop.it/pages/blog">blog</a> con guide sui vini, ricette e stile in cucina.</dd></div>
+          <div class="wide"><dt>Logistica per grandi marchi</dt><dd>Lo stesso magazzino che spedisce gli ordini di alberoshop.it gestisce stock e spedizioni anche per conto di altre aziende: Abert S.p.A. (marchi Abert e Broggi), Bormioli Luigi S.p.A. (Luigi Bormioli), Corrado Corradi S.r.l. (Ichendorf Milano), Miele Italia S.r.l. (Miele) e Zumbat Hub S.r.l. (StoPuzzle). <a href="https://alberogroup.com">Albero Group</a></dd></div>
+        </dl>
+        <p class="small">I modelli e le misure di questa pagina vengono dalle schede prodotto di alberoshop.it. Codice con licenza MIT, dati con licenza CC BY 4.0: puoi riusarli citando la fonte.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Una guida di <a href="https://www.alberoshop.it">alberoshop.it</a></span>
+    <span id="count"></span>
+  </footer>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

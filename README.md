@@ -2,7 +2,7 @@
 
 Guida interattiva per scegliere il bicchiere giusto: scegli cosa stai servendo (un Barolo, un Negroni, un Prosecco, una birra artigianale) e la guida ti dice forma, capacità ideale e consigli di servizio, con i modelli adatti del catalogo di [alberoshop.it](https://www.alberoshop.it).
 
-**Prova la guida:** _link GitHub Pages da inserire dopo la pubblicazione_
+**Prova la guida:** https://gio-alb.github.io/che-bicchiere-uso/
 
 ## Cosa contiene
 
